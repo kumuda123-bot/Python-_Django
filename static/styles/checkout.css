@@ -1,0 +1,59 @@
+/* ---------- Checkout Container ---------- */
+.checkout-container {
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Order Summary Panel ---------- */
+.summary {
+    background: #fafafa;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.summary p {
+    margin: 8px 0;
+}
+
+/* ---------- Form Inputs & Selects ---------- */
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* ---------- Action Button ---------- */
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background: gold;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.checkout-btn:hover {
+    background: #d4af37;
+}
+
+/* ---------- Navigation Link ---------- */
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #111;
+    text-decoration: none;
+}

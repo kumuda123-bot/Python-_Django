@@ -1,0 +1,237 @@
+/* ---------- Banner ---------- */
+.banner {
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(180, 146, 63, 0.16),
+            transparent 60%),
+        var(--ink);
+    color: var(--ivory);
+    text-align: center;
+    padding: 120px 20px 100px;
+    position: relative;
+}
+
+.banner .kicker {
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+}
+
+.banner h1 {
+    font-size: 52px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    font-size: 18px;
+    color: #d8d0c2;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.banner .section-divider {
+    margin-top: 30px;
+    background: var(--gold);
+}
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 90px auto;
+}
+
+/* ---------- Story row: text + stats side by side ---------- */
+.story-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+    align-items: stretch;
+}
+
+.story-text {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    padding: 45px;
+    border-radius: 4px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.story-text h2 {
+    color: var(--gold-deep);
+    margin-bottom: 18px;
+    text-align: left;
+    font-size: 28px;
+}
+
+.story-text p {
+    text-align: justify;
+    line-height: 1.8;
+    color: #4a4436;
+}
+
+.stat-panel {
+    background: var(--ink);
+    color: var(--ivory);
+    border-radius: 4px;
+    padding: 45px 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-content: center;
+    background-image: radial-gradient(ellipse at 100% 0%,
+            rgba(180, 146, 63, 0.14),
+            transparent 55%);
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat .number {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--gold-soft);
+    display: block;
+}
+
+.stat .label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #cfc6b6;
+    margin-top: 6px;
+    display: block;
+}
+
+/* ---------- Mission / Vision side by side ---------- */
+.mv-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.mv-card {
+    background: var(--parchment);
+    border: 1px solid transparent;
+    padding: 40px;
+    border-radius: 4px;
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.mv-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+}
+
+.mv-card .kicker {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.mv-card h2 {
+    color: var(--gold-deep);
+    text-align: left;
+    margin-bottom: 16px;
+    font-size: 26px;
+}
+
+.mv-card p {
+    text-align: justify;
+    line-height: 1.8;
+    color: #4a4436;
+}
+
+/* ---------- Why choose us ---------- */
+.why-section {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    padding: 45px;
+    border-radius: 4px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 60px;
+}
+
+.why-section h2 {
+    color: var(--gold-deep);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.why-section>.kicker {
+    margin-bottom: 10px;
+}
+
+.why-section>.section-divider {
+    margin-bottom: 35px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.feature {
+    background: var(--parchment);
+    padding: 30px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.feature .icon {
+    font-size: 35px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+    color: var(--gold-deep);
+}
+
+.feature p {
+    text-align: center;
+}
+
+@media (max-width: 860px) {
+
+    .story-row,
+    .mv-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+        margin: 60px auto;
+    }
+
+    .banner {
+        padding: 90px 20px 80px;
+    }
+
+    .banner h1 {
+        font-size: 40px;
+    }
+
+    .story-text,
+    .why-section {
+        padding: 30px;
+    }
+
+    .mv-card {
+        padding: 30px;
+    }
+}

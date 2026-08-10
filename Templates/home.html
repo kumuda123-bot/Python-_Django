@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Elegant Jewelry | Home{% endblock %}
+
+{% block extra_style %}
+  <link rel="stylesheet" href="{% static 'styles/home.css' %}?v=2.0" />
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="kicker">Timeless Elegance</span>
+    <h1>Crafted for Unforgettable Moments</h1>
+    <p>Discover our exclusive handcrafted jewelry collections designed to celebrate life's most precious occasions.</p>
+    <a href="{% url 'collection' %}" class="btn">Explore Collection</a>
+  </div>
+</section>
+
+<!-- Featured Collections Section -->
+<section class="featured-categories">
+  <div class="section-title">
+    <span class="kicker">Our Offerings</span>
+    <h2>Featured Collections</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="slider-container" id="productSliderContainer">
+    <button class="slider-arrow prev-btn" id="sliderPrevBtn" aria-label="Previous">&#10094;</button>
+    
+    <div class="slider-track-wrapper">
+      <div class="slider-track" id="productSliderTrack">
+        {% for product in products %}
+          <div class="product-card">
+            <div class="product-image-wrapper">
+              {% if product.product_image %}
+                <img src="{{ product.product_image.url }}" alt="{{ product.name }}" />
+              {% else %}
+                <img src="https://via.placeholder.com/400x300?text=No+Image" alt="{{ product.name }}" />
+              {% endif %}
+            </div>
+
+            <div class="product-info">
+              <h3>{{ product.name }}</h3>
+              <p class="product-desc">{{ product.description }}</p>
+
+              {% if product.size %}
+                <p class="product-size"><strong>Size:</strong> {{ product.size }}</p>
+              {% endif %}
+
+              <div class="product-price">Price: ${{ product.price|floatformat:2 }}</div>
+
+              <a href="{% url 'checkout' product.id %}" class="product-btn">Buy Now</a>
+            </div>
+          </div>
+        {% empty %}
+          <h2 class="empty-message">No products available.</h2>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button class="slider-arrow next-btn" id="sliderNextBtn" aria-label="Next">&#10095;</button>
+  </div>
+</section>
+
+<!-- Bespoke CTA Section -->
+<section class="bespoke-cta">
+  <h2>Experience Bespoke Quality</h2>
+  <p>Visit our showroom or book a personal consultation with our master artisans.</p>
+  <a href="{% url 'contact' %}" class="btn">Get in Touch</a>
+</section>
+
+<!-- Smooth Auto Slider Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const track = document.getElementById('productSliderTrack');
+    const container = document.getElementById('productSliderContainer');
+    const prevBtn = document.getElementById('sliderPrevBtn');
+    const nextBtn = document.getElementById('sliderNextBtn');
+    
+    if (!track || !track.children.length) return;
+
+    let index = 0;
+    const intervalTime = 3000; // Auto-scroll interval (3 seconds)
+    let autoSlideTimer;
+
+    function getVisibleCards() {
+      if (window.innerWidth <= 600) return 1;
+      if (window.innerWidth <= 992) return 2;
+      return 3;
+    }
+
+    function updateSlider() {
+      const card = track.querySelector('.product-card');
+      if (!card) return;
+
+      const cardWidth = card.getBoundingClientRect().width;
+      const gap = 30; // Matches CSS gap
+      const totalCards = track.children.length;
+      const visibleCards = getVisibleCards();
+      const maxIndex = Math.max(0, totalCards - visibleCards);
+
+      if (index > maxIndex) index = 0;
+      if (index < 0) index = maxIndex;
+
+      const translateX = (cardWidth + gap) * index;
+      track.style.transform = `translateX(-${translateX}px)`;
+    }
+
+    function nextSlide() {
+      index++;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      index--;
+      updateSlider();
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      autoSlideTimer = setInterval(nextSlide, intervalTime);
+    }
+
+    function stopAutoSlide() {
+      if (autoSlideTimer) clearInterval(autoSlideTimer);
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        nextSlide();
+        startAutoSlide();
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        prevSlide();
+        startAutoSlide();
+      });
+    }
+
+    if (container) {
+      container.addEventListener('mouseenter', stopAutoSlide);
+      container.addEventListener('mouseleave', startAutoSlide);
+    }
+
+    window.addEventListener('resize', updateSlider);
+
+    startAutoSlide();
+  });
+</script>
+{% endblock %}

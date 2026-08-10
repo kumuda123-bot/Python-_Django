@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block extra_style %}
+  <!-- Loads about.css alongside base.css -->
+  <link rel="stylesheet" href="{% static '/styles/about.css' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="banner">
+  <span class="kicker">Our Story</span>
+  <h1>About Us</h1>
+  <p>Discover the story behind Elegant Jewelry.</p>
+  <div class="section-divider"></div>
+</section>
+
+<div class="container">
+
+  <div class="story-row">
+    <div class="story-text">
+      <h2>Who We Are</h2>
+      <p>
+        Elegant Jewelry is a trusted jewelry store dedicated to creating
+        beautiful and timeless jewelry pieces. We specialize in premium
+        quality rings, necklaces, earrings, bracelets, and customized
+        jewelry designed for every occasion. Our goal is to provide
+        customers with elegant designs that combine luxury, beauty,
+        and affordability.
+      </p>
+    </div>
+
+    <div class="stat-panel">
+      <div class="stat">
+        <span class="number">10+</span>
+        <span class="label">Years Crafting</span>
+      </div>
+      <div class="stat">
+        <span class="number">5K+</span>
+        <span class="label">Happy Customers</span>
+      </div>
+      <div class="stat">
+        <span class="number">200+</span>
+        <span class="label">Unique Designs</span>
+      </div>
+      <div class="stat">
+        <span class="number">100%</span>
+        <span class="label">Certified Quality</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mv-row">
+    <div class="mv-card">
+      <span class="kicker">Purpose</span>
+      <h2>Our Mission</h2>
+      <p>
+        Our mission is to deliver high-quality jewelry that brings joy,
+        confidence, and elegance to every customer. We focus on
+        excellent craftsmanship, innovative designs, and exceptional
+        customer service while maintaining affordable prices.
+      </p>
+    </div>
+
+    <div class="mv-card">
+      <span class="kicker">Direction</span>
+      <h2>Our Vision</h2>
+      <p>
+        We aim to become one of the leading jewelry brands by offering
+        exceptional craftsmanship, innovative designs, and outstanding
+        customer service. We believe every piece of jewelry tells a
+        story, and we are proud to be a part of our customers' special
+        moments.
+      </p>
+    </div>
+  </div>
+
+  <section class="why-section">
+    <span class="kicker">The Difference</span>
+    <h2>Why Choose Us?</h2>
+    <div class="section-divider"></div>
+
+    <div class="features">
+      <div class="feature">
+        <span class="icon">✦</span>
+        <h3>Premium Quality</h3>
+        <p>Crafted using the finest materials and gemstones.</p>
+      </div>
+
+      <div class="feature">
+        <span class="icon">◈</span>
+        <h3>Unique Designs</h3>
+        <p>Modern and classic jewelry collections for every style.</p>
+      </div>
+
+      <div class="feature">
+        <span class="icon">❖</span>
+        <h3>Affordable Prices</h3>
+        <p>Luxury jewelry at prices everyone can afford.</p>
+      </div>
+
+      <div class="feature">
+        <span class="icon">⬡</span>
+        <h3>Customer Satisfaction</h3>
+        <p>Thousands of happy customers trust our products.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to Find Your Piece?</h2>
+    <div class="section-divider"></div>
+    <p>Browse our latest jewelry collection today.</p>
+    <a href="{% url 'collection' %}" class="btn">Explore Collection</a>
+  </section>
+
+</div>
+{% endblock %}

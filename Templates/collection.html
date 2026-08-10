@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Collections | Jewellens{% endblock %}
+
+{% block extra_style %}
+  <!-- Loads collection.css alongside base.css -->
+  <link rel="stylesheet" href="{% static 'styles/collection.css' %}" />
+{% endblock %}
+
+{% block content %}
+<section class="banner">
+  <h1>Welcome to our collection page</h1>
+  <p>
+    Discover our exclusive handcrafted jewelry collections designed to celebrate life's most precious occasions.
+  </p>
+</section>
+
+<section class="products-grid">
+  {% for product in products %}
+    <div class="product-card">
+      {% if product.product_image %}
+        <img src="{{ product.product_image.url }}" alt="{{ product.name }}" />
+      {% else %}
+        <img src="https://via.placeholder.com/400x300?text=No+Image" alt="{{ product.name }}" />
+      {% endif %}
+
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+
+      {% if product.size %}
+        <p><strong>Size:</strong> {{ product.size }}</p>
+      {% endif %}
+
+      <div class="product-price">Price: ${{ product.price|floatformat:2 }}</div>
+
+      <a href="{% url 'checkout' product.id %}" class="product-btn">Buy Now</a>
+    </div>
+  {% empty %}
+    <h2 class="empty-message">No products available.</h2>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,211 @@
+/* ---------- Section Layout ---------- */
+.contact-section {
+    padding: 60px 8%;
+    background-color: #0b0b0b;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: auto;
+    align-items: start;
+}
+
+/* ---------- Contact Info Side ---------- */
+.contact-info {
+    padding-top: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.info-item .icon {
+    font-size: 18px;
+    color: #ffffff;
+    min-width: 24px;
+    margin-top: 2px;
+}
+
+.info-item h3 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.info-item p {
+    margin: 0;
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.info-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.info-social a {
+    text-decoration: none;
+    color: #3b82f6;
+    border: 1px solid #222222;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.info-social a:hover {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+/* ---------- Dark Card Outer Container ---------- */
+.contact-form {
+    padding: 40px;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    background-color: #0d0d0d;
+}
+
+.contact-form h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+/* White Solid Inputs as shown in image */
+.field input[type="text"],
+.field input[type="email"],
+.field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 14px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #888888;
+}
+
+.field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ---------- Light Styled Buttons ---------- */
+.contact-submit-btn,
+.feedback-btn,
+.feedback-submit {
+    padding: 12px 24px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    background-color: #f2f2f2;
+    color: #111111;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-submit-btn:hover,
+.feedback-btn:hover,
+.feedback-submit:hover {
+    background-color: #e5e5e5;
+    border-color: #cccccc;
+}
+
+.feedback-btn {
+    display: block;
+    margin-top: 15px;
+}
+
+/* ---------- Feedback Form Section ---------- */
+#feedback-form {
+    display: none;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #222222;
+}
+
+#feedback-form h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Horizontal Star Rating Styling */
+.rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 12px;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.rating input[type="radio"] {
+    display: none;
+}
+
+.rating label {
+    cursor: pointer;
+    font-size: 24px;
+    color: #ffffff;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.rating label:hover,
+.rating label:hover~label,
+.rating input[type="radio"]:checked~label {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.rating label:hover {
+    transform: scale(1.15);
+}
+
+/* Responsive Rules */
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

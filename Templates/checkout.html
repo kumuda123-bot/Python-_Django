@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Elegant Jewelry | Checkout{% endblock %}
+
+{% block extra_style %}
+  <!-- Loads checkout.css alongside base.css -->
+  <link rel="stylesheet" href="{% static '/styles/checkout.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="checkout-container">
+  <div class="summary">
+    <h2>Order Summary</h2>
+    <p><strong>Product:</strong> {{ product.name }}</p>
+    <p><strong>Description:</strong> {{ product.description }}</p>
+    <p><strong>Price:</strong> {{ product.price }}</p>
+    {% if product.instock %}
+      <p style="color: green"><strong>Status:</strong> In Stock</p>
+    {% else %}
+      <p style="color: red"><strong>Status:</strong> Out of Stock</p>
+    {% endif %}
+  </div>
+
+  <form method="post" class="checkout-form">
+    {% csrf_token %}
+    <h2>Customer Information</h2>
+    <input type="text" name="fullname" placeholder="Full Name" required />
+    <input type="email" name="email" placeholder="Email Address" required />
+    <input type="tel" name="phone" placeholder="Phone Number" required />
+    <textarea
+      name="address"
+      rows="4"
+      placeholder="Shipping Address"
+      required
+    ></textarea>
+    <select name="payment" required>
+      <option value="">Select Payment Method</option>
+      <option value="cod">Cash on Delivery</option>
+      <option value="card">Credit / Debit Card</option>
+      <option value="esewa">eSewa</option>
+      <option value="khalti">Khalti</option>
+    </select>
+    <button type="submit" class="checkout-btn">Place Order</button>
+  </form>
+
+  <a href="{% url 'collection' %}" class="back">← Back to Collection</a>
+</div>
+{% endblock %}

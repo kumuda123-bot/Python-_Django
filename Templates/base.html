@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Elegant Jewelry{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="{% static 'styles/base.css' %}" />
+
+  {% block extra_style %}{% endblock %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% if request.resolver_match.url_name != 'login' %}
+<header>
+  <a href="{% url 'home' %}" class="logo">Elegant Jewelry</a>
+  <nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'collection' %}">Collection</a>
+    <a href="{% url 'contact' %}">Contact</a>
+
+    <!-- Dynamic Auth Links with Dropdown Menu -->
+    {% if user.is_authenticated %}
+      <div class="user-menu" id="userMenuDropdown">
+        <button type="button" class="user-name-btn" id="userMenuBtn" aria-haspopup="true" aria-expanded="false">
+          <svg class="user-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="username-text">{{ user.username }}</span>
+          <svg class="dropdown-arrow" viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+            <path d="M7 10l5 5 5-5z"/>
+          </svg>
+        </button>
+        <div class="user-dropdown-menu">
+          <a href="{% url 'profile' %}" class="dropdown-item">
+            <svg class="item-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.78c0-2.33 4.67-3.5 7-3.5s7 1.17 7 3.5V19z"/>
+            </svg>
+            <span>Profile</span>
+          </a>
+          <a href="{% url 'orders' %}" class="dropdown-item">
+            <svg class="item-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/>
+            </svg>
+            <span>My Orders</span>
+          </a>
+          <a href="{% url 'wishlist' %}" class="dropdown-item">
+            <svg class="item-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Wishlist</span>
+          </a>
+          <div class="dropdown-divider"></div>
+          <a href="{% url 'logout' %}" class="dropdown-item logout-link">
+            <svg class="item-icon logout-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+            </svg>
+            <span>Sign Out</span>
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <a href="{% url 'login' %}" class="nav-auth-btn">
+        <svg class="user-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        Login
+      </a>
+    {% endif %}
+  </nav>
+</header>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+{% if request.resolver_match.url_name != 'login' %}
+<!-- Floating Feedback Button -->
+<a href="{% url 'contact' %}#feedback-form" class="floating-feedback-btn">
+  💬 Feedback
+</a>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col brand-col">
+      <h3>Elegant Jewelry</h3>
+      <p>
+        Fine jewelry crafted with elegance and perfection, trusted by thousands of customers worldwide since day one.
+      </p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Pinterest">PN</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'collection' %}">Collection</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="{% url 'collection' %}">Diamond Rings</a></li>
+        <li><a href="{% url 'collection' %}">Necklaces</a></li>
+        <li><a href="{% url 'collection' %}">Earrings</a></li>
+        <li><a href="{% url 'collection' %}">Bracelets</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>
+        123 Gold Street, Suite 400<br />
+        New York, NY 10001
+      </p>
+      <p class="contact-details">
+        hello@elegantjewelry.com<br />
+        +1 (555) 012-3456
+      </p>
+    </div>
+
+    <div class="footer-col newsletter-col">
+      <h4>Stay Updated</h4>
+      <p>Subscribe for new arrivals and exclusive offers.</p>
+      <form class="newsletter-form" method="post" action="{% block newsletter_action %}#{% endblock %}">
+        {% csrf_token %}
+        <div class="newsletter-input-group">
+          <input type="email" name="email" placeholder="Your email" aria-label="Email address" required />
+          <button type="submit">Join</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Elegant Jewelry. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'collection' %}">Collection</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+  </div>
+</footer>
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userMenuDropdown = document.getElementById('userMenuDropdown');
+
+    if (userMenuBtn && userMenuDropdown) {
+      userMenuBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        userMenuDropdown.classList.toggle('active');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!userMenuDropdown.contains(e.target)) {
+          userMenuDropdown.classList.remove('active');
+        }
+      });
+    }
+  });
+</script>
+
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

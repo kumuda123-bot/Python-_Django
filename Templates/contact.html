@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Elegant Jewelry | Contact{% endblock %}
+
+{% block extra_style %}
+<link rel="stylesheet" href="{% static 'styles/contact.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-section">
+
+  <div class="contact-container">
+
+    <!-- ================= CONTACT INFORMATION ================= -->
+
+    <div class="contact-info">
+
+      <div class="info-item">
+        <span class="icon">&#9679;</span>
+        <div>
+          <h3>Address</h3>
+          <p>New Baneshwor, Kathmandu, Nepal</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="icon">&#9742;</span>
+        <div>
+          <h3>Phone</h3>
+          <p>+977-9800000000</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="icon">&#9993;</span>
+        <div>
+          <h3>Email</h3>
+          <p>info@elegantjewelry.com</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="icon">&#128337;</span>
+        <div>
+          <h3>Opening Hours</h3>
+          <p>
+            Sunday – Friday<br>
+            9:00 AM – 7:00 PM
+          </p>
+        </div>
+      </div>
+
+      <div class="info-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Pinterest">PN</a>
+      </div>
+
+    </div>
+
+
+    <!-- ================= CONTACT FORM ================= -->
+
+    <div class="contact-form">
+
+      <h2>Get In Touch</h2>
+
+      <form method="post">
+
+        {% csrf_token %}
+
+        <div class="form-row">
+
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Jane Doe"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">Your Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="jane@example.com"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input
+            id="subject"
+            name="subject"
+            type="text"
+            placeholder="How can we help?"
+          >
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Write your message..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="contact-submit-btn">
+          Send Message
+        </button>
+
+      </form>
+
+
+      <!-- ================= FEEDBACK BUTTON ================= -->
+
+      <button
+        type="button"
+        class="feedback-btn"
+        onclick="toggleFeedback()"
+      >
+        Give Feedback
+      </button>
+
+
+      <!-- ================= FEEDBACK FORM ================= -->
+
+      <div id="feedback-form">
+
+        <h3>We'd Love Your Feedback</h3>
+
+        <form method="post">
+
+          {% csrf_token %}
+
+          <input type="hidden" name="form_type" value="feedback">
+
+          <div class="field">
+            <label for="feedback-name">Your Name</label>
+            <input
+              id="feedback-name"
+              name="feedback_name"
+              type="text"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="feedback-email">Your Email</label>
+            <input
+              id="feedback-email"
+              name="feedback_email"
+              type="email"
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+
+          <!-- Rating -->
+
+          <div class="field">
+
+            <label>How would you rate our website?</label>
+
+            <div class="rating">
+              <input type="radio" id="star5" name="rating" value="5" required />
+              <label for="star5">★</label>
+
+              <input type="radio" id="star4" name="rating" value="4" />
+              <label for="star4">★</label>
+
+              <input type="radio" id="star3" name="rating" value="3" />
+              <label for="star3">★</label>
+
+              <input type="radio" id="star2" name="rating" value="2" />
+              <label for="star2">★</label>
+
+              <input type="radio" id="star1" name="rating" value="1" />
+              <label for="star1">★</label>
+            </div>
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="feedback-message">
+              Your Feedback
+            </label>
+
+            <textarea
+              id="feedback-message"
+              name="feedback_message"
+              placeholder="Tell us what you think..."
+              required
+            ></textarea>
+
+          </div>
+
+
+          <button
+            type="submit"
+            class="feedback-submit"
+          >
+            Submit Feedback
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function toggleFeedback() {
+  const feedbackForm = document.getElementById("feedback-form");
+  if (feedbackForm.style.display === "none" || feedbackForm.style.display === "") {
+    feedbackForm.style.display = "block";
+  } else {
+    feedbackForm.style.display = "none";
+  }
+}
+
+// Automatically reveal form and scroll if navigating with #feedback-form target
+window.addEventListener("DOMContentLoaded", function () {
+  if (window.location.hash === "#feedback-form") {
+    const feedbackForm = document.getElementById("feedback-form");
+    if (feedbackForm) {
+      feedbackForm.style.display = "block";
+      feedbackForm.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+});
+
+</script>
+
+{% endblock %}
